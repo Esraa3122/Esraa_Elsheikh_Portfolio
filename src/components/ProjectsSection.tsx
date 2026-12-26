@@ -55,7 +55,7 @@ const projects = [
     accentColor: 'green',
     tech: ['Flutter', 'REST APIs', 'Cubit', 'Shared Preferences'],
     features: ['Product catalog', 'Shopping cart', 'User authentication', 'Order tracking'],
-    githubUrl: 'https://github.com/Esraa3122/e-commerce_Task7_Nti.git',
+    githubUrl: 'https://github.com/Esraa3122/e_commerce_elect_Task9_Nti.git',
     demoUrl: null,
   },
   {
