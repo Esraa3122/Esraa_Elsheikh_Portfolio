@@ -69,6 +69,18 @@ const projects = [
     githubUrl: 'https://github.com/Esraa3122/life_drop.git',
     demoUrl: 'https://canva.link/zl3pp0dgzh2vyyu',
   },
+  {
+    title: 'Sakina App',
+    subtitle: 'Islamic App',
+    description: 'Sakina is a modern Islamic Flutter application. Built with Cubit, a responsive Arabic RTL interface, local storage, and automated CI/CD using GitHub Actions.',
+    icon: Droplet,
+    accentColor: 'green',
+    tech: ['Quran with realistic page-turning animations','Cubit', 'Local Storage', 'Responsive UI'],
+    features: ['Add/Edit tasks', 'Mark complete', 'daily Adhkar', 'Duas', 'electronic Tasbih', 'prayer times', 'offline reading'],
+    githubUrl: 'https://github.com/Esraa3122/Sakina_Task12_Nti.git',
+    demoUrl: null,
+  },
+  
   // {
   //   title: 'Weather App',
   //   subtitle: 'Weather Forecast',
