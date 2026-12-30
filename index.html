@@ -3,22 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <title>Esraa Mosad · Flutter Developer</title>
+    <meta
+      name="description"
+      content="Explore Esraa Mosad’s Flutter apps through interactive phone galleries, from messaging and shopping to reading and local weather."
+    />
+    <meta name="author" content="Esraa Mosad" />
+    <meta name="theme-color" content="#faf9ff" />
+    <meta property="og:title" content="Esraa Mosad · Flutter Developer" />
+    <meta
+      property="og:description"
+      content="Explore seven mobile apps, their screens and the technology behind them."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
+    <meta property="og:image" content="https://esraa-elsheikh-portfolio.vercel.app/portfolio.png" />
+    <meta property="og:image:alt" content="Esraa Mosad’s Flutter app portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:image" content="https://esraa-elsheikh-portfolio.vercel.app/portfolio.png" />
+    <link rel="icon" type="image/svg+xml" href="./em.svg" />
+    <link rel="preload" href="./apps/circuit/shop.png" as="image" />
+    <script>
+      try {
+        if (localStorage.getItem('em-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

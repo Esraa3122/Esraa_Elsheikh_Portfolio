@@ -1,168 +1,114 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
-import { lazy, Suspense } from 'react';
+import { Download, LayoutGrid, MapPin } from 'lucide-react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { projects, type OpenProject } from '@/data/projects';
+import Orbit from './Orbit';
+import Phone from './Phone';
+import Socials from './Socials';
 
-const FlutterLogo3D = lazy(() => import('./FlutterLogo3D'));
-
-export default function HeroSection() {
+function Tools() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center hero-gradient overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-hero-glow opacity-60" />
-      
-      {/* Grid pattern */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                           linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '50px 50px',
-        }}
-      />
+    <>
+      <span className="tile flutter" aria-hidden="true">
+        <svg viewBox="0 0 80 90" fill="none">
+          <path fill="#45CEFA" d="M49 2H75L19 58 6 45zM49 41H75L39 77 26 64z" />
+          <path fill="#064C9A" d="M26 64 39 51 75 87H49z" />
+          <path fill="#1685E3" d="M26 64 39 51 52 64 39 77z" />
+          <path fill="#05366E" d="M39 77 52 64 57 69z" />
+        </svg>
+      </span>
+      <span className="tile firebase" aria-hidden="true">
+        <svg viewBox="0 0 80 90">
+          <path
+            fill="#FFCA28"
+            d="M6 70 16 7Q17 1 20 6L32 28 40 14Q42 10 44 14L55 34 66 24Q70 20 71 25L77 71 42 89z"
+          />
+          <path fill="#FF8F00" d="M6 70 32 28 44 49z" />
+          <path fill="#F65A19" d="M6 70 44 49 32 28 40 14Q42 10 44 14L55 34Z" />
+          <path fill="#FFB300" d="M6 70 66 24Q70 20 71 25L77 71 42 89z" />
+        </svg>
+      </span>
+    </>
+  );
+}
 
-      <div className="container-custom relative z-10">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center">
-          {/* Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center md:text-left"
-          >
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-primary font-medium mb-4"
+export default function HeroSection({ onOpen }: OpenProject) {
+  const reduced = useReducedMotion();
+  const x = useMotionValue(0),
+    y = useMotionValue(0);
+  const rotateX = useSpring(y, { stiffness: 125, damping: 18 });
+  const rotateY = useSpring(x, { stiffness: 125, damping: 18 });
+  return (
+    <section id="home" className="hero">
+      <div className="wrap hero-inner">
+        <div className="intro">
+          <div className="available">
+            <span />
+            Available for work
+          </div>
+          <h1>
+            Esraa Mosad<span>.</span>
+          </h1>
+          <p className="role">Flutter Developer</p>
+          <p className="summary">
+            I build cross-platform mobile apps with Flutter and Dart, from real-time chats to online
+            stores.
+          </p>
+          <div className="actions">
+            <a className="pill violet" href="#projects">
+              <LayoutGrid />
+              View projects
+            </a>
+            <a className="pill outline" href="./CV.pdf" download="Esraa_Mosad_Flutter_Developer_CV.pdf">
+              <Download />
+              Download CV
+            </a>
+          </div>
+          <div className="intro-links">
+            <Socials />
+            <span className="location">
+              <MapPin />
+              Mansoura, Egypt
+            </span>
+          </div>
+        </div>
+        <div
+          className="art"
+          onPointerMove={(e) => {
+            if (reduced || e.pointerType !== 'mouse') return;
+            const box = e.currentTarget.getBoundingClientRect();
+            x.set(((e.clientX - box.left) / box.width - 0.5) * 16);
+            y.set((0.5 - (e.clientY - box.top) / box.height) * 16);
+          }}
+          onPointerLeave={() => {
+            x.set(0);
+            y.set(0);
+          }}
+        >
+          <motion.div className="composition" style={{ rotateX, rotateY }}>
+            <Orbit />
+            <button
+              className="featured"
+              aria-label="Preview Circuit shopping app"
+              onClick={() => onOpen(projects[0])}
             >
-              Hello, I'm
-            </motion.p>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl md:text-5xl lg:text-7xl font-bold mb-4 text-balance"
-            >
-              Esraa <span className="gradient-text">Mosad</span>
-            </motion.h1>
-            
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-xl md:text-2xl text-muted-foreground mb-6 font-light"
-            >
-              Flutter Developer
-            </motion.h2>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-muted-foreground max-w-xl mb-8 text-base md:text-lg leading-relaxed mx-auto md:mx-0"
-            >
-              Building high-performance Flutter apps with clean architecture & Firebase
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-3 md:gap-4 justify-center md:justify-start mb-8"
-            >
-              <a
-                href="#projects"
-                className="btn-primary-gradient px-6 md:px-8 py-3 md:py-3.5 rounded-full text-sm md:text-base font-semibold min-h-[48px] flex items-center"
-              >
-                View Projects
-              </a>
-              <a
-                href="#contact"
-                className="glass-card px-6 md:px-8 py-3 md:py-3.5 rounded-full text-sm md:text-base font-semibold hover:bg-secondary transition-colors min-h-[48px] flex items-center"
-              >
-                Contact Me
-              </a>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="flex gap-3 md:gap-4 justify-center md:justify-start"
-            >
-              <a
-                href="https://www.linkedin.com/in/israa-al-sheikh-90baba231/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 md:p-3.5 glass-card rounded-xl hover:bg-primary/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="https://github.com/Esraa3122"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 md:p-3.5 glass-card rounded-xl hover:bg-primary/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-                aria-label="GitHub"
-              >
-                <Github size={20} />
-              </a>
-              <a
-                href="mailto:esraaelsheikh52@gmail.com"
-                className="p-3 md:p-3.5 glass-card rounded-xl hover:bg-primary/20 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-                aria-label="Email"
-              >
-                <Mail size={20} />
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* 3D Element */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="h-[300px] md:h-[350px] lg:h-[500px] relative hidden md:block"
-          >
-            <Suspense
-              fallback={
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-accent opacity-30 blur-2xl animate-pulse" />
-                </div>
-              }
-            >
-              <FlutterLogo3D />
-            </Suspense>
+              <Phone project={projects[0]} priority />
+            </button>
+            <Tools />
+            <div className="tap" aria-hidden="true">
+              <svg viewBox="0 0 90 62" fill="none">
+                <path
+                  d="M4 26C10 55 31 60 36 40C40 25 21 29 27 44C33 61 63 46 83 9M64 17L84 6 85 27"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Tap to explore
+            </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.a
-        href="#about"
-        onClick={(e) => {
-          e.preventDefault();
-          const aboutSection = document.getElementById('about');
-          if (aboutSection) {
-            aboutSection.scrollIntoView({ behavior: 'smooth' });
-          }
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors z-50 pointer-events-auto cursor-pointer"
-      >
-        <span className="text-sm">Scroll Down</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <ArrowDown size={20} />
-        </motion.div>
-      </motion.a>
     </section>
   );
 }
