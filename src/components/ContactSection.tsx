@@ -1,15 +1,21 @@
+import { useLanguage } from '@/hooks/useLanguage';
 import { useState, type FormEvent } from 'react';
 import { Mail, Phone, Send } from 'lucide-react';
 import { email } from './Socials';
 
 export default function ContactSection() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const { t } = useLanguage();
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error' | 'invalid'>('idle');
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (['name', 'message', 'email'].some((key) => !String(data.get(key) || '').trim())) {
-      setStatus('error');
+    if (
+      !form.checkValidity() ||
+      ['name', 'message', 'email'].some((key) => !String(data.get(key) || '').trim())
+    ) {
+      setStatus('invalid');
+      (form.querySelector<HTMLElement>(':invalid') || form.querySelector('textarea'))?.focus();
       return;
     }
     setStatus('sending');
@@ -35,30 +41,31 @@ export default function ContactSection() {
     <section id="contact" className="wrap block-section two">
       <div>
         <h2>
-          Let’s talk<span>.</span>
+          {t.talk}
+          <span>.</span>
         </h2>
-        <p className="bio">
-          Have a mobile project or a Flutter role in mind? I’d love to hear about it.
-        </p>
+        <p className="bio">{t.invite}</p>
         <a className="direct" href={'mailto:' + email}>
           <Mail />
-          {email}
+          <bdi dir="ltr">{email}</bdi>
         </a>
         <a className="direct" href="tel:+201006933534">
           <Phone />
-          +20 100 693 3534
+          <bdi dir="ltr">+20 100 693 3534</bdi>
         </a>
       </div>
       <form
+        noValidate
         onSubmit={submit}
         onChange={() => {
           if (status !== 'sending') setStatus('idle');
         }}
       >
         <label>
-          Name
+          {t.sender}
           <input
             name="name"
+            dir="auto"
             autoComplete="name"
             required
             pattern=".*\S.*"
@@ -66,9 +73,10 @@ export default function ContactSection() {
           />
         </label>
         <label>
-          Email
+          {t.email}
           <input
             name="email"
+            dir="ltr"
             type="email"
             autoComplete="email"
             required
@@ -76,19 +84,21 @@ export default function ContactSection() {
           />
         </label>
         <label>
-          Message
-          <textarea rows={4} name="message" required disabled={status === 'sending'} />
+          {t.message}
+          <textarea rows={4} name="message" dir="auto" required disabled={status === 'sending'} />
         </label>
         <button className="pill violet" disabled={status === 'sending'}>
           <Send />
-          {status === 'sending' ? 'Sending…' : 'Send message'}
+          {status === 'sending' ? t.sending : t.send}
         </button>
         <p role="status">
-          {status === 'done'
-            ? 'Thanks! Your message was sent.'
-            : status === 'error'
-              ? 'Couldn’t send your message. Check the fields or email me directly.'
-              : ''}
+          {status === 'invalid'
+            ? t.invalid
+            : status === 'done'
+              ? t.success
+              : status === 'error'
+                ? t.error
+                : ''}
         </p>
       </form>
     </section>

@@ -32,6 +32,7 @@ npm run dev
 Run `npm run typecheck`, `npm run lint` and `npm run build` before deployment. The production site is in `dist/`. Use `npm run preview` to review it locally.
 
 ## Updating the site
+- The header switches between English and Arabic and saves the language in browser storage. Edit interface text in [copy.ts](src/data/copy.ts) and add both translations for project descriptions and screen captions in [projects.ts](src/data/projects.ts).
 
 - Add images under `public/apps/<id>/` and list them with accessible captions in [projects.ts](src/data/projects.ts). The first two screens appear on the card.
 - Replace [CV.pdf](public/CV.pdf) to update the resume. Update the contact links in [Socials.tsx](src/components/Socials.tsx) and [ContactSection.tsx](src/components/ContactSection.tsx). The form submits directly to Formspree.

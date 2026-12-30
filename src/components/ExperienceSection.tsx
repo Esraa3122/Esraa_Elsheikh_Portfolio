@@ -1,8 +1,17 @@
+import { useLanguage } from '@/hooks/useLanguage';
 import { Briefcase, GraduationCap, Trophy } from 'lucide-react';
 
 const experiences = [
   {
     type: 'work',
+    ar: {
+      title: 'متدرّبة في تطوير تطبيقات Flutter',
+      organization: 'iGenTech',
+      location: 'الشيخ زايد، الجيزة',
+      period: 'أبريل 2026 – يونيو 2026',
+      description:
+        'شاركت في بناء تطبيق محادثات باستخدام Flutter وFirestore وCubit، وعملت على الرسائل ومشاركة الوسائط ومؤشرات القراءة.',
+    },
     title: 'Flutter Development Intern',
     organization: 'iGenTech',
     location: 'Giza, Sheikh Zayed, Egypt',
@@ -14,6 +23,14 @@ const experiences = [
   },
   {
     type: 'work',
+    ar: {
+      title: 'تطوير واجهات الويب وتطبيقات الموبايل',
+      organization: 'معهد تكنولوجيا المعلومات (ITI)',
+      location: 'الزقازيق، مصر',
+      period: 'فبراير 2025 – أغسطس 2025',
+      description:
+        'تدريب مكثّف على تطوير واجهات الويب باستخدام React وبناء تطبيقات تعمل على أكثر من نظام باستخدام Flutter.',
+    },
     title: 'Front-End & Cross-Platform Development',
     organization: 'ITI (Information Technology Institute)',
     location: 'Zagazig, Egypt',
@@ -25,6 +42,14 @@ const experiences = [
   },
   {
     type: 'work',
+    ar: {
+      title: 'متدرّبة في تطوير تطبيقات الموبايل',
+      organization: 'المعهد القومي للاتصالات (NTI)',
+      location: 'المنصورة، مصر',
+      period: 'ديسمبر 2024 – يناير 2025',
+      description:
+        'طوّرت تطبيقات باستخدام Flutter وطبّقت مبادئ المعمارية النظيفة لتنظيم الكود وتسهيل صيانته.',
+    },
     title: 'Mobile App Development Intern',
     organization: 'NTI (National Telecommunication Institute)',
     location: 'Mansoura, Egypt',
@@ -39,6 +64,13 @@ const experiences = [
 const education = [
   {
     type: 'education',
+    ar: {
+      title: 'بكالوريوس الإحصاء وعلوم الحاسب',
+      organization: 'جامعة المنصورة',
+      location: 'المنصورة، مصر',
+      period: 'من 2021 إلى 2024',
+      description: 'درست التحليل الإحصائي والخوارزميات وهياكل البيانات وأساسيات هندسة البرمجيات.',
+    },
     title: 'B.Sc. in Statistics & Computer Science',
     organization: 'Mansoura University',
     location: 'Mansoura, Egypt',
@@ -50,6 +82,14 @@ const education = [
   },
   {
     type: 'achievement',
+    ar: {
+      title: 'البرمجة التنافسية',
+      organization: 'المسابقة الدولية للبرمجة الجامعية (ICPC)',
+      location: 'الإسكندرية، مصر',
+      period: 'مشاركة',
+      description:
+        'شاركت في مسابقات البرمجة الجامعية وطوّرت مهاراتي في تحليل المسائل وتصميم الخوارزميات.',
+    },
     title: 'ICPC Competitive Programming',
     organization: 'International Collegiate Programming Contest',
     location: 'Alexandria, Egypt',
@@ -65,13 +105,16 @@ const education = [
 const allItems = [...experiences, ...education];
 
 export default function ExperienceSection() {
+  const { t, rtl } = useLanguage();
+  const items = rtl ? allItems.map((item) => ({ ...item, ...item.ar })) : allItems;
   return (
     <section id="experience" className="wrap block-section">
       <h2>
-        Experience & education<span>.</span>
+        {t.history}
+        <span>.</span>
       </h2>
       <div className="timeline">
-        {allItems.map(
+        {items.map(
           ({ title, organization, period, location, description, icon: Icon, certificateUrl }) => (
             <article key={title}>
               <div>
@@ -87,7 +130,7 @@ export default function ExperienceSection() {
               </div>
               {certificateUrl && (
                 <a target="_blank" rel="noreferrer" href={certificateUrl}>
-                  Certificate
+                  {t.certificate}
                 </a>
               )}
             </article>

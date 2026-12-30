@@ -1,6 +1,7 @@
+import { useLanguage } from '@/hooks/useLanguage';
 import { Download, LayoutGrid, MapPin } from 'lucide-react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { projects, type OpenProject } from '@/data/projects';
+import type { OpenProject } from '@/data/projects';
 import Orbit from './Orbit';
 import Phone from './Phone';
 import Socials from './Socials';
@@ -31,7 +32,8 @@ function Tools() {
   );
 }
 
-export default function HeroSection({ onOpen }: OpenProject) {
+export default function HeroSection({ onOpen, projects }: OpenProject) {
+  const { t } = useLanguage();
   const reduced = useReducedMotion();
   const x = useMotionValue(0),
     y = useMotionValue(0);
@@ -43,31 +45,29 @@ export default function HeroSection({ onOpen }: OpenProject) {
         <div className="intro">
           <div className="available">
             <span />
-            Available for work
+            {t.available}
           </div>
           <h1>
-            Esraa Mosad<span>.</span>
+            {t.name}
+            <span>.</span>
           </h1>
-          <p className="role">Flutter Developer</p>
-          <p className="summary">
-            I build cross-platform mobile apps with Flutter and Dart, from real-time chats to online
-            stores.
-          </p>
+          <p className="role">{t.role}</p>
+          <p className="summary">{t.summary}</p>
           <div className="actions">
             <a className="pill violet" href="#projects">
               <LayoutGrid />
-              View projects
+              {t.view}
             </a>
             <a className="pill outline" href="./CV.pdf" download="Esraa_Mosad_Flutter_Developer_CV.pdf">
               <Download />
-              Download CV
+              {t.download}
             </a>
           </div>
           <div className="intro-links">
             <Socials />
             <span className="location">
               <MapPin />
-              Mansoura, Egypt
+              {t.location}
             </span>
           </div>
         </div>
@@ -86,11 +86,7 @@ export default function HeroSection({ onOpen }: OpenProject) {
         >
           <motion.div className="composition" style={{ rotateX, rotateY }}>
             <Orbit />
-            <button
-              className="featured"
-              aria-label="Preview Circuit shopping app"
-              onClick={() => onOpen(projects[0])}
-            >
+            <button className="featured" aria-label={t.preview} onClick={() => onOpen(projects[0])}>
               <Phone project={projects[0]} priority />
             </button>
             <Tools />
@@ -104,7 +100,7 @@ export default function HeroSection({ onOpen }: OpenProject) {
                   strokeLinejoin="round"
                 />
               </svg>
-              Tap to explore
+              {t.tap}
             </div>
           </motion.div>
         </div>

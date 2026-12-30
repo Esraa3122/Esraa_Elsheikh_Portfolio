@@ -162,7 +162,7 @@
 }
 .card {
   position: relative;
-  text-align: left;
+  text-align: start;
   overflow: hidden;
   isolation: isolate;
 }
@@ -179,7 +179,7 @@
 }
 .card-head {
   width: 100%;
-  text-align: left;
+  text-align: start;
 }
 .project-grid .card-head {
   padding: 26px 27px;
@@ -260,12 +260,12 @@
   column-gap: 16px;
 }
 .project-list .card-head {
-  padding-left: 24px;
+  padding-inline-start: 24px;
 }
 .project-list .card-head:before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   height: 55px;
   width: 7px;
   border-radius: 9px;
@@ -273,7 +273,7 @@
 }
 .project-list .more {
   position: absolute;
-  right: 6px;
+  inset-inline-end: 6px;
   border: 1px solid var(--border);
 }
 .summary-text {
@@ -322,7 +322,7 @@
 .dialog .close {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   z-index: 2;
   background: var(--panel);
 }
@@ -492,7 +492,7 @@
     margin-top: 17px;
   }
   .dialog .close {
-    right: 9px;
+    inset-inline-end: 9px;
     top: 9px;
   }
   .gallery {
@@ -557,14 +557,14 @@
   scrollbar-width: thin;
 }
 .dialog .close {
-  right: 19px;
+  inset-inline-end: 19px;
 }
 .stage {
   position: relative;
 }
 .expand {
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   top: 14px;
   background: #fff9;
   color: #211936;
@@ -607,11 +607,11 @@
 @media (max-width: 550px) {
   .dialog .close {
     top: 10px;
-    right: 13px;
+    inset-inline-end: 13px;
   }
   .expand {
     top: 10px;
-    left: 10px;
+    inset-inline-start: 10px;
   }
   .enlarged .stage {
     padding-top: 59px;
@@ -628,10 +628,10 @@
     bottom: 8px;
   }
   .enlarged .gallery button:first-child {
-    left: 11px;
+    inset-inline-start: 11px;
   }
   .enlarged .gallery button:last-child {
-    right: 11px;
+    inset-inline-end: 11px;
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {

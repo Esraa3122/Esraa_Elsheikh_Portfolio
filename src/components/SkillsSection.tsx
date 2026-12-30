@@ -1,13 +1,14 @@
+import { useLanguage } from '@/hooks/useLanguage';
 import { Smartphone, Globe, Wrench, Database } from 'lucide-react';
 
 const skillCategories = [
   {
-    title: 'Mobile Development',
+    title: 'mobile',
     icon: Smartphone,
     skills: ['Flutter', 'Dart', 'OOP', 'BLoC', 'Cubit', 'MVVM', 'Clean Architecture'],
   },
   {
-    title: 'Frontend Development',
+    title: 'frontend',
     icon: Globe,
     skills: [
       'HTML5',
@@ -20,12 +21,12 @@ const skillCategories = [
     ],
   },
   {
-    title: 'Tools & Workflow',
+    title: 'tools',
     icon: Wrench,
     skills: ['Git', 'GitHub', 'Postman', 'Agile', 'Scrum', 'VS Code', 'Android Studio'],
   },
   {
-    title: 'Backend Development',
+    title: 'backend',
     icon: Database,
     skills: [
       'Firebase',
@@ -41,20 +42,23 @@ const skillCategories = [
       'MongoDB',
     ],
   },
-];
+] as const;
 
 export default function SkillsSection() {
+  const { t } = useLanguage();
   return (
     <div id="skills">
       {skillCategories.map(({ title, skills, icon: Icon }, i) => (
         <details key={title} open={i === 0}>
           <summary>
             <Icon />
-            {title}
+            {t[title]}
           </summary>
           <div className="chips">
             {skills.map((skill) => (
-              <span key={skill}>{skill}</span>
+              <span dir="ltr" key={skill}>
+                {skill}
+              </span>
             ))}
           </div>
         </details>

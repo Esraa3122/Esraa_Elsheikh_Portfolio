@@ -1,3 +1,4 @@
+@import '@fontsource-variable/cairo/wght.css';
 @import '@fontsource-variable/dm-sans/wght.css';
 @import '@fontsource/instrument-serif/latin-italic.css';
 @import './projects.css';
@@ -138,7 +139,7 @@ footer {
   font-size: 1.32rem;
 }
 .brand img {
-  margin-left: -4px;
+  margin-inline-start: -4px;
 }
 nav {
   gap: 38px;
@@ -281,7 +282,7 @@ h1 {
   font-weight: 690;
   line-height: 1.02;
   letter-spacing: -0.079em;
-  margin-left: -0.046em !important;
+  margin-inline-start: -0.046em !important;
   white-space: nowrap;
   animation-delay: 65ms !important;
 }
@@ -339,8 +340,8 @@ h2 span,
 .location {
   font-size: 0.94rem;
   gap: 7px;
-  border-left: 1px solid var(--border);
-  padding-left: 22px;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 22px;
 }
 .location svg {
   width: 17px;
@@ -349,7 +350,7 @@ h2 span,
   position: relative;
   perspective: 1100px;
   width: 113%;
-  margin-left: -9%;
+  margin-inline-start: -9%;
   aspect-ratio: 1.13;
   animation: arrive 0.9s cubic-bezier(0.22, 0.74, 0.23, 1) both;
 }
@@ -510,7 +511,7 @@ summary svg,
 }
 summary:after {
   content: '+';
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 1.4rem;
   font-weight: 400;
 }
@@ -557,7 +558,7 @@ h3 {
 .timeline a {
   color: var(--violet);
   font-weight: 650;
-  text-align: right;
+  text-align: end;
 }
 .timeline a:hover {
   text-decoration: underline;
@@ -661,7 +662,7 @@ footer {
     gap: 10px;
   }
   .timeline a {
-    text-align: left;
+    text-align: start;
   }
 }
 @media (max-width: 760px) {
@@ -706,7 +707,7 @@ footer {
     gap: 16px;
   }
   .location {
-    padding-left: 16px;
+    padding-inline-start: 16px;
     font-size: 0.88rem;
   }
   h1 {
@@ -814,4 +815,181 @@ footer {
 [data-theme='dark'] .tap svg {
   color: #fff;
   filter: drop-shadow(1px 1px 2px #241246);
+}
+
+/* Keep the language control visible even when navigation is collapsed. */
+.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 30px;
+  font:
+    650 0.94rem 'DM Sans Variable',
+    'Cairo Variable',
+    sans-serif;
+}
+.language svg {
+  width: 18px;
+}
+.language:hover {
+  color: var(--violet);
+  background: var(--tint);
+}
+@media (min-width: 941px) and (max-width: 1150px) {
+  .header-tools {
+    gap: 9px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .header-tools .pill {
+    padding: 0 17px;
+  }
+  .wrap.bar {
+    width: 93%;
+  }
+}
+@media (max-width: 555px) {
+  .language {
+    height: 41px;
+    padding: 0 11px;
+    font-size: 0.9rem;
+  }
+  .language svg {
+    display: none;
+  }
+  .header-tools {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    gap: 3px;
+  }
+  .wrap.bar {
+    width: 93%;
+  }
+}
+@media (max-width: 365px) {
+  .brand {
+    font-size: 0.91rem;
+  }
+  .brand img {
+    width: 35px;
+  }
+  .header-tools .round {
+    width: 37px;
+    height: 37px;
+  }
+  .language {
+    height: 37px;
+    padding: 0 9px;
+  }
+}
+
+html[dir='rtl'] {
+  font-family: 'DM Sans Variable', 'Cairo Variable', sans-serif;
+}
+[dir='rtl'] :is(h1, h2, h3, .pill, .brand, .summary, .bio, .role) {
+  letter-spacing: normal;
+}
+[dir='rtl'] .brand {
+  font-weight: 760;
+}
+[dir='rtl'] .hero:before {
+  transform: scaleX(-1);
+}
+[dir='rtl'] h1 {
+  font-weight: 800;
+  font-size: clamp(4rem, 6.5vw, 5.7rem);
+  line-height: 1.34;
+}
+[dir='rtl'] .role {
+  font:
+    600 clamp(2.35rem, 4.15vw, 3.7rem)/1.45 'DM Sans Variable',
+    'Cairo Variable',
+    sans-serif;
+}
+[dir='rtl'] .tap {
+  font:
+    620 clamp(0.95rem, 1.48vw, 1.23rem)/1.5 'Cairo Variable',
+    sans-serif;
+}
+[dir='rtl'] .available {
+  margin-bottom: 14px;
+}
+[dir='rtl'] :is(.bio, .summary, .timeline p, .info p, .info li, .summary-text) {
+  line-height: 1.85;
+}
+[dir='rtl'] .summary {
+  margin-top: 16px;
+}
+[dir='rtl'] h2 {
+  font-weight: 740;
+  line-height: 1.45;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+}
+[dir='rtl'] .info h2 {
+  text-align: right;
+  letter-spacing: -0.05em;
+}
+[dir='rtl'] :is(.card-head strong, .chips span) {
+  text-align: right;
+}
+[dir='rtl'] .gallery button svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .timeline a {
+  white-space: nowrap;
+}
+[dir='rtl'] .timeline article > div:first-child {
+  font-size: 0.925rem;
+}
+[dir='rtl'] .header-tools {
+  gap: 10px;
+}
+@media (max-width: 1050px) {
+  [dir='rtl'] .actions .pill {
+    padding-inline: 15px;
+  }
+  [dir='rtl'] .timeline article > div:first-child {
+    font-size: 0.87rem;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  [dir='rtl'] h1 {
+    font-size: 7vw;
+  }
+  [dir='rtl'] .role {
+    font-size: 4.3vw;
+  }
+}
+@media (max-width: 760px) {
+  [dir='rtl'] .header-tools {
+    gap: 6px;
+  }
+  [dir='rtl'] h1 {
+    font-size: min(13.2vw, 5.25rem);
+  }
+  [dir='rtl'] .role {
+    font-size: min(7.65vw, 3.65rem);
+  }
+  [dir='rtl'] h2 {
+    font-size: clamp(1.5rem, 7.1vw, 2.5rem);
+  }
+  [dir='rtl'] .tap {
+    font-size: clamp(0.8rem, 3.5vw, 1.15rem);
+  }
+  [dir='rtl'] .intro .pill {
+    padding-inline: clamp(9px, 3.3vw, 21px);
+  }
+  [dir='rtl'] .summary {
+    line-height: 1.85;
+  }
+  [dir='rtl'] .section-top h2 {
+    font-size: clamp(1.33rem, 6.9vw, 2.4rem);
+  }
 }

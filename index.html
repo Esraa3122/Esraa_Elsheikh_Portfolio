@@ -24,6 +24,10 @@
     <link rel="preload" href="./apps/circuit/shop.png" as="image" />
     <script>
       try {
+        if (localStorage.getItem('em-language') === 'ar') {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
         if (localStorage.getItem('em-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch {}
     </script>

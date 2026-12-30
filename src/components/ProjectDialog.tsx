@@ -1,3 +1,4 @@
+import { useLanguage } from '@/hooks/useLanguage';
 import { useState, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
@@ -15,9 +16,11 @@ import type { Project } from '@/data/projects';
 import Phone from './Phone';
 
 export default function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { t, rtl } = useLanguage();
   const [[index, direction], setScreen] = useState([0, 1]);
   const start = useRef<[number, number] | null>(null);
   const [zoom, setZoom] = useState(false);
+  const axis = rtl ? -1 : 1;
   const count = project.screens.length;
   const repo = 'https://github.com/Esraa3122/' + project.repo;
   const opener = useRef(document.activeElement);
@@ -48,24 +51,24 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
               e.preventDefault();
-              step(e.key === 'ArrowLeft' ? -1 : 1);
+              step((e.key === 'ArrowLeft' ? -1 : 1) * axis);
             }
           }}
         >
-          <Dialog.Close className="round close" aria-label="Close project">
+          <Dialog.Close className="round close" aria-label={t.close}>
             <X />
           </Dialog.Close>
           <div className="dialog-scroll">
             <div className="stage">
               <button
                 className="round expand"
-                aria-label={zoom ? 'Show details' : 'Enlarge screen'}
+                aria-label={zoom ? t.details : t.enlarge}
                 onClick={() => setZoom(!zoom)}
               >
                 {zoom ? <Minimize2 /> : <Maximize2 />}
               </button>
               <div className="gallery">
-                <button className="round" aria-label="Previous screen" onClick={() => step(-1)}>
+                <button className="round" aria-label={t.previous} onClick={() => step(-1)}>
                   <ChevronLeft />
                 </button>
                 <div
@@ -81,25 +84,28 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
                     if (!start.current) return;
                     const dx = e.clientX - start.current[0],
                       dy = e.clientY - start.current[1];
-                    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+                    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) step((dx < 0 ? 1 : -1) * axis);
                     start.current = null;
                   }}
                 >
-                  <Phone project={project} priority index={index} direction={direction} />
+                  <Phone project={project} priority index={index} direction={direction * axis} />
                 </div>
-                <button className="round" aria-label="Next screen" onClick={() => step(1)}>
+                <button className="round" aria-label={t.next} onClick={() => step(1)}>
                   <ChevronRight />
                 </button>
               </div>
               <p aria-live="polite">
-                {project.screens[index][1]} · {index + 1} / {count}
+                {project.screens[index][1]} ·{' '}
+                <bdi dir="ltr">
+                  {index + 1} / {count}
+                </bdi>
               </p>
               <div className="dots">
                 {project.screens.map(([file, title], i) => (
                   <button
                     key={file}
                     aria-current={i === index}
-                    aria-label={'Show ' + title}
+                    aria-label={t.show + ' ' + title}
                     onClick={() => setScreen([i, i > index ? 1 : -1])}
                   >
                     <span />
@@ -109,7 +115,7 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
             </div>
             <div className="info">
               <p className="kicker">{project.category}</p>
-              <Dialog.Title>
+              <Dialog.Title dir="ltr">
                 {project.title}
                 <span>.</span>
               </Dialog.Title>
@@ -124,13 +130,15 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
               </ul>
               <div className="chips">
                 {project.stack.map((item) => (
-                  <span key={item}>{item}</span>
+                  <span dir="ltr" key={item}>
+                    {item}
+                  </span>
                 ))}
               </div>
               <div className="actions">
                 <a className="pill charcoal" href={repo} target="_blank" rel="noreferrer">
                   <Github />
-                  Code
+                  {t.code}
                 </a>
                 {project.release && (
                   <a
@@ -140,7 +148,7 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
                     rel="noreferrer"
                   >
                     <Package />
-                    Release
+                    {t.release}
                   </a>
                 )}
                 {project.demo && (
@@ -151,13 +159,11 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
                     rel="noreferrer"
                   >
                     <MonitorPlay />
-                    Demo
+                    {t.demo}
                   </a>
                 )}
               </div>
-              {project.illustrated && (
-                <small>Illustrative previews recreated with the app’s original Flutter assets.</small>
-              )}
+              {project.illustrated && <small>{t.illustrative}</small>}
             </div>
           </div>
         </Dialog.Content>
